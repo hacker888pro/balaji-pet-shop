@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/><title>Pet Food | Balaji Pet Shop &amp; Dog Kennel - Lucknow</title>
+<style>
+:root{--orange:#ff6900;--orange2:#ff8a00;--navy:#09294a;--ink:#14243a;--muted:#6d7890;--line:#e7ebf3;--soft:#f4f6fb}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{background:var(--soft);color:var(--ink);font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.shell{max-width:520px;margin:18px auto;background:#fff;border:1px solid #dce3ef;border-radius:24px;overflow:hidden;box-shadow:0 10px 35px #1b37601a;display:flex;flex-direction:column}
+header{height:64px;padding:10px 18px;display:flex;align-items:center;gap:12px;background:linear-gradient(#fff,#fbfcff);position:sticky;top:0;z-index:15;border-bottom:1px solid #f2f4f8}
+.logo-home{width:42px;height:42px;display:grid;place-items:center;font-size:28px;flex:none;text-decoration:none}
+.brand-home{font-weight:800;font-size:15px;line-height:1.18;flex:1;color:inherit;text-decoration:none}
+.brand-home span{color:var(--orange)}
+.head-actions{display:flex;align-items:center;gap:8px;position:relative}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent;border-radius:50%;font-size:24px;color:var(--navy);cursor:pointer;transition:background .15s}
+.icon-btn[aria-expanded=true]{background:#fff1df;color:var(--orange)}
+.menu-panel{display:none;position:absolute;right:0;top:50px;z-index:25;min-width:190px;padding:8px;background:#fff;border:1px solid #e5eaf2;border-radius:16px;box-shadow:0 14px 32px #102b4326}
+.menu-panel.open{display:grid;gap:2px}
+.menu-panel a{padding:11px 13px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:750;font-size:14px}
+.menu-panel a:hover,.menu-panel a[aria-current=page]{background:#fff1df;color:#e96500}
+.search{margin:10px 14px;background:#f1f3fa;border-radius:24px;height:44px;display:flex;align-items:center;padding:0 15px;gap:10px;color:#536887}
+.search b{font-size:20px;line-height:1}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:16px;color:var(--ink)}
+.hero{height:154px;margin:0 10px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;padding:20px 22px;background:linear-gradient(115deg,#082947 0%,#09294a 48%,#ff9c16 48%,#ffb12a 100%);color:#fff}
+.hero:after{content:"";position:absolute;right:0;top:0;width:57%;height:100%;background:linear-gradient(90deg,transparent,#00000012)}
+.hero-copy{position:relative;z-index:2;max-width:54%}
+.hero h1{font-size:clamp(22px,5.5vw,29px);font-style:italic;line-height:1.06;margin:0 0 13px;font-weight:850;letter-spacing:-.4px}
+.hero h1 em{color:#ffc04b;font-style:italic}
+.cta{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;border-radius:22px;padding:9px 16px;font-weight:800;font-size:13px;box-shadow:0 4px 10px #d94d0033}
+.hero-img{position:absolute;right:-1%;bottom:-16px;width:50%;height:112%;object-fit:contain;object-position:center bottom;z-index:1;filter:drop-shadow(0 7px 8px #0002)}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 12px 8px}
+.category{background:#f8f9fc;border:1px solid #edf0f6;border-radius:16px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 3px 8px #1b37600b;text-align:center;font-weight:750;font-size:11.5px;line-height:1.2;color:inherit;font-family:inherit;cursor:pointer;padding:6px 4px;transition:border-color .15s,background .15s}
+.category.active,.category:focus-visible{border-color:var(--orange);background:#fff6ec;outline:none}
+.category .emoji{font-size:26px;line-height:1.05}
+.filters{display:flex;gap:8px;align-items:center;padding:2px 12px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.filters::-webkit-scrollbar{display:none}
+.filter{border:1px solid #dce3ef;background:#fff;color:#24344d;border-radius:22px;padding:8px 14px;font-weight:750;font-size:13px;white-space:nowrap;box-shadow:0 2px 5px #132b4b0b;cursor:pointer;scroll-snap-align:start}
+.filter.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 18px;flex:1;align-content:start}
+.product{border:1px solid #edf0f6;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 12px #1028490d;position:relative;display:flex;flex-direction:column}
+.product[hidden]{display:none!important}
+.product-photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eef1f5}
+.heart{position:absolute;right:8px;top:8px;border:0;background:#ffffffeb;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;color:#34445c;display:grid;place-items:center;box-shadow:0 2px 6px #00000018}
+.details{padding:9px;display:flex;flex-direction:column;flex:1}
+.name{font-weight:800;font-size:13.5px;line-height:1.25;margin-bottom:4px}
+.price{font-weight:850;color:var(--orange);font-size:15px}
+.old{font-size:11.5px;color:#8a94a6;text-decoration:line-through;margin-left:5px;font-weight:500}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}
+.rating{font-size:11px;color:#536174;white-space:nowrap}
+.rating strong{color:#f59b00}
+.inquiry-btn{border:0;background:var(--orange);color:#fff;border-radius:20px;padding:8px 12px;font-weight:800;font-size:12px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.inquiry-btn:active{transform:scale(.97)}
+.empty-state{grid-column:1/-1;text-align:center;padding:28px 14px;color:var(--muted);font-size:14px;background:#f8f9fc;border-radius:16px;border:1px dashed #dce3ef}
+footer{padding:12px 16px max(12px,env(safe-area-inset-bottom));text-align:center;color:#8a94a6;font-size:12px;border-top:1px solid #f0f2f7}
+.inq-overlay{display:none;position:fixed;inset:0;z-index:100;background:#0b1c2e80;align-items:flex-end;justify-content:center;padding:0}
+.inq-overlay.open{display:flex}
+.inq-dialog{width:min(480px,100%);background:#fff;border-radius:22px 22px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #06182c44;max-height:88dvh;overflow-y:auto}
+@media(min-width:521px){.inq-overlay{align-items:center;padding:18px}.inq-dialog{border-radius:22px}}
+.inq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f6;padding-bottom:10px}
+.inq-head h2{margin:0;font-size:18px;color:var(--navy)}
+.inq-close{border:0;background:#f2f4f8;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.inq-item{margin:12px 0;padding:10px 12px;background:#fff7ef;border:1px solid #ffe0c2;border-radius:12px;font-size:13.5px;font-weight:750;color:var(--navy)}
+.inq-item span{color:var(--orange);margin-left:6px}
+.inq-field{display:grid;gap:5px;margin-bottom:10px}
+.inq-field label{font-size:12px;font-weight:750;color:#4a586d}
+.inq-field input,.inq-field textarea{width:100%;border:1px solid #dce3ef;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fafbfe}
+.inq-field textarea{min-height:74px;resize:vertical}
+.inq-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.inq-wa,.inq-call{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;font-weight:800;font-size:14px;text-decoration:none;text-align:center}
+.inq-wa{background:#25d366;color:#fff}
+.inq-call{background:var(--navy);color:#fff}
+.inq-note{font-size:11.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+@media(max-width:520px){.shell{margin:0;border:0;border-radius:0;min-height:100dvh;box-shadow:none}header{padding:8px 12px;height:58px}.brand-home{font-size:13.5px}.hero{height:142px;padding:16px}.hero h1{font-size:23px}.categories{padding:10px 10px 8px;gap:6px}.category{min-height:68px;font-size:11px;border-radius:14px}.category .emoji{font-size:24px}.filters{padding:2px 10px 9px;gap:7px}.products{padding:0 10px 16px;gap:9px}.details{padding:8px}.name{font-size:12.5px}.price{font-size:14px}.inquiry-btn{font-size:11.5px;padding:7px 10px}.rating{font-size:10.5px}}
+@media(max-width:359px){.products{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}}
+
+.product-link{display:block;color:inherit;text-decoration:none}
+.product-link:hover .name{color:var(--orange)}
+.bottom{justify-content:flex-end;padding-top:10px}
+.inquiry-btn{width:100%;justify-content:center;padding:9px 12px}</style></head>
+<body>
+<div class="shell">
+<header>
+<a aria-label="Back to homepage" class="logo logo-home" href="index.html">🐾</a>
+<a aria-label="Balaji Pet Shop homepage" class="brand brand-home" href="index.html">Balaji Pet Shop &amp;<br/>Dog Kennel - <span>Lucknow</span></a>
+<div class="head-actions"><button aria-expanded="false" aria-label="Open navigation menu" class="icon-btn" id="menuToggle" type="button">☰</button><nav aria-label="Website pages" class="menu-panel" id="menuPanel"><a href="index.html">Home</a><a href="dogs.html">Dogs</a><a href="cats.html">Cats</a><a aria-current="page" href="food.html">Food</a><a href="accessories.html">Accessories</a></nav></div>
+</header>
+<div class="search"><b>⌕</b><input aria-label="Search products" id="productSearch" placeholder="Search pet food..." type="search"/></div>
+<section class="hero">
+<div class="hero-copy"><h1>Nutritious Food<br/><em>Healthy Pet!</em></h1><a class="cta" href="#products">Shop Now →</a></div>
+<img alt="Pet Food" class="hero-img" decoding="async" src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/>
+</section>
+<section class="categories"><button aria-label="Filter products: 🐶 dog food" class="category" data-filter="dog food" type="button"><span class="emoji">🐶</span><span>Dog<br/>Food</span></button>
+<button aria-label="Filter products: 🐱 cat food" class="category" data-filter="cat food" type="button"><span class="emoji">🐱</span><span>Cat<br/>Food</span></button>
+<button aria-label="Filter products: 🥣 special diet" class="category" data-filter="special diet" type="button"><span class="emoji">🥣</span><span>Special<br/>Diet</span></button>
+<button aria-label="Filter products: 🦴 treats" class="category" data-filter="treats" type="button"><span class="emoji">🦴</span><span>Treats</span></button></section>
+<nav aria-label="Product filters" class="filters"><button class="filter active" data-filter="" type="button">All</button>
+<button class="filter" data-filter="dry food" type="button">Dry Food ▾</button>
+<button class="filter" data-filter="wet food" type="button">Wet Food ▾</button>
+<button class="filter" data-filter="treats" type="button">Treats ▾</button></nav>
+<main class="products" id="products">
+<article class="product" data-group="dry food dog food" data-search="pedigree dog food">
+<a aria-label="View details for Pedigree Dog Food" class="product-link" href="details.html?id=pedigree-dog-food&amp;from=food.html"><img alt="Pedigree Dog Food" class="product-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/></a>
+<button aria-label="Add to favourites" aria-pressed="false" class="heart" type="button">♡</button>
+<div class="details"><a class="product-link" href="details.html?id=pedigree-dog-food&amp;from=food.html"><div class="name">Pedigree Dog Food</div></a>
+<div class="bottom"><button class="inquiry-btn" type="button">💬 Inquiry</button></div></div>
+</article>
+<article class="product" data-group="dry food cat food" data-search="whiskas cat food">
+<a aria-label="View details for Whiskas Cat Food" class="product-link" href="details.html?id=whiskas-cat-food&amp;from=food.html"><img alt="Whiskas Cat Food" class="product-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/></a>
+<button aria-label="Add to favourites" aria-pressed="false" class="heart" type="button">♡</button>
+<div class="details"><a class="product-link" href="details.html?id=whiskas-cat-food&amp;from=food.html"><div class="name">Whiskas Cat Food</div></a>
+<div class="bottom"><button class="inquiry-btn" type="button">💬 Inquiry</button></div></div>
+</article>
+<article class="product" data-group="treats special diet" data-search="healthy pet treats">
+<a aria-label="View details for Healthy Pet Treats" class="product-link" href="details.html?id=healthy-pet-treats&amp;from=food.html"><img alt="Healthy Pet Treats" class="product-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1582798358481-d199fb7347bb?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/></a>
+<button aria-label="Add to favourites" aria-pressed="false" class="heart" type="button">♡</button>
+<div class="details"><a class="product-link" href="details.html?id=healthy-pet-treats&amp;from=food.html"><div class="name">Healthy Pet Treats</div></a>
+<div class="bottom"><button class="inquiry-btn" type="button">💬 Inquiry</button></div></div>
+</article>
+<article class="product" data-group="wet food special diet" data-search="premium dry food">
+<a aria-label="View details for Premium Dry Food" class="product-link" href="details.html?id=premium-dry-food&amp;from=food.html"><img alt="Premium Dry Food" class="product-photo" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&amp;fit=crop&amp;w=700&amp;q=85"/></a>
+<button aria-label="Add to favourites" aria-pressed="false" class="heart" type="button">♡</button>
+<div class="details"><a class="product-link" href="details.html?id=premium-dry-food&amp;from=food.html"><div class="name">Premium Dry Food</div></a>
+<div class="bottom"><button class="inquiry-btn" type="button">💬 Inquiry</button></div></div>
+</article><p class="empty-state" hidden="" id="emptyState">No matching items found. Try another search or tap All.</p></main>
+<footer>Balaji Pet Shop &amp; Dog Kennel · Lucknow</footer>
+</div>
+<div aria-hidden="true" class="inq-overlay" id="inquiryOverlay">
+<section aria-labelledby="inquiryTitle" aria-modal="true" class="inq-dialog" role="dialog">
+<div class="inq-head">
+<h2 id="inquiryTitle">Product Inquiry</h2>
+<button aria-label="Close inquiry" class="inq-close" id="inquiryClose" type="button">×</button>
+</div>
+<div class="inq-item" id="inquiryItem"></div>
+<div class="inq-field">
+<label for="inquiryCustomer">Your Name (Optional)</label>
+<input id="inquiryCustomer" placeholder="Enter your name" type="text"/>
+</div>
+<div class="inq-field">
+<label for="inquiryMessage">Inquiry Message</label>
+<textarea id="inquiryMessage"></textarea>
+</div>
+<div class="inq-actions">
+<a class="inq-wa" href="https://wa.me/917755840778" id="inquiryWhatsapp" rel="noopener" target="_blank">💬 WhatsApp</a>
+<a class="inq-call" href="tel:+917755840778">📞 Call Now</a>
+</div>
+<p class="inq-note">Balaji Pet Shop &amp; Dog Kennel · Lucknow (+91 77558 40778)</p>
+</section>
+</div><script>
+(function(){
+  const WA_NUMBER = '917755840778';
+  const products = Array.from(document.querySelectorAll('.product'));
+  const search = document.getElementById('productSearch');
+  const chips = Array.from(document.querySelectorAll('.filter'));
+  const categoryTiles = Array.from(document.querySelectorAll('.category'));
+  const emptyState = document.getElementById('emptyState');
+  let activeFilter = '';
+
+  function normalize(v){ return (v || '').toLowerCase().replace(/\s+/g,' ').trim(); }
+
+  function applyFilters(){
+    const q = normalize(search && search.value);
+    let visibleCount = 0;
+    products.forEach(card => {
+      const text = normalize((card.dataset.search || '') + ' ' + card.textContent);
+      const group = normalize(card.dataset.group);
+      const filterMatch = !activeFilter || group.includes(activeFilter) || text.includes(activeFilter);
+      const show = filterMatch && (!q || text.includes(q));
+      card.hidden = !show;
+      if(show) visibleCount++;
+    });
+    if(emptyState) emptyState.hidden = visibleCount > 0;
+  }
+
+  function selectFilter(value){
+    activeFilter = normalize(value);
+    chips.forEach(chip => chip.classList.toggle('active', normalize(chip.dataset.filter) === activeFilter));
+    categoryTiles.forEach(tile => tile.classList.toggle('active', activeFilter && normalize(tile.dataset.filter) === activeFilter));
+    if(!activeFilter){
+      chips.forEach(chip => { if(!normalize(chip.dataset.filter)) chip.classList.add('active'); });
+    }
+    applyFilters();
+  }
+
+  chips.forEach(chip => chip.addEventListener('click', () => selectFilter(chip.dataset.filter || '')));
+  categoryTiles.forEach(tile => tile.addEventListener('click', () => {
+    const val = normalize(tile.dataset.filter || '');
+    selectFilter(activeFilter === val ? '' : val);
+  }));
+  if(search) search.addEventListener('input', applyFilters);
+
+  const menuToggle = document.getElementById('menuToggle');
+  const menuPanel = document.getElementById('menuPanel');
+  if(menuToggle && menuPanel){
+    menuToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = menuPanel.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    menuPanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menuPanel.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.addEventListener('click', e => {
+      if(!menuPanel.contains(e.target) && !menuToggle.contains(e.target)){
+        menuPanel.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  document.querySelectorAll('.heart').forEach(btn => btn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const liked = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(liked));
+    btn.textContent = liked ? '♥' : '♡';
+    btn.style.color = liked ? '#e43d55' : '#34445c';
+  }));
+
+  const overlay = document.getElementById('inquiryOverlay');
+  const inqClose = document.getElementById('inquiryClose');
+  const inqItem = document.getElementById('inquiryItem');
+  const inqName = document.getElementById('inquiryCustomer');
+  const inqMsg = document.getElementById('inquiryMessage');
+  const inqWa = document.getElementById('inquiryWhatsapp');
+
+  function updateWhatsAppLink(){
+    const customer = (inqName.value || '').trim();
+    const msg = (inqMsg.value || '').trim();
+    const fullText = (customer ? 'Name: ' + customer + '\n' : '') + msg;
+    inqWa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(fullText);
+  }
+
+  function openInquiry(name){
+    inqItem.textContent = name;
+    inqMsg.value = 'Hi Balaji Pet Shop & Dog Kennel, I would like to inquire about ' + name + '. Please share details and availability.';
+    updateWhatsAppLink();
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeInquiry(){
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('.inquiry-btn').forEach(btn => btn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const card = btn.closest('.product');
+    const name = card.querySelector('.name').textContent.trim();
+    openInquiry(name);
+  }));
+
+  inqName.addEventListener('input', updateWhatsAppLink);
+  inqMsg.addEventListener('input', updateWhatsAppLink);
+  inqClose.addEventListener('click', closeInquiry);
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeInquiry(); });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){
+      closeInquiry();
+      if(menuPanel && menuPanel.classList.contains('open')){
+        menuPanel.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+})();
+</script></body></html>

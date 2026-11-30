@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/>
+<title>Item Details | Balaji Pet Shop &amp; Dog Kennel - Lucknow</title>
+<style>
+:root{--orange:#ff6900;--navy:#09294a;--ink:#14243a;--muted:#6d7890;--soft:#f4f6fb;--line:#e7ebf3}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{background:var(--soft);color:var(--ink);font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.shell{max-width:520px;margin:18px auto;background:#fff;border:1px solid #dce3ef;border-radius:24px;overflow:hidden;box-shadow:0 10px 35px #1b37601a;display:flex;flex-direction:column;min-height:calc(100dvh - 36px)}
+header{height:62px;padding:10px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(#fff,#fbfcff);position:sticky;top:0;z-index:15;border-bottom:1px solid #f2f4f8}
+.back-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#f1f3fa;color:var(--navy);text-decoration:none;font-weight:800;font-size:13px;flex:none}
+.brand-home{font-weight:800;font-size:14px;line-height:1.15;flex:1;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-home span{color:var(--orange)}
+.head-actions{position:relative;flex:none}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;border-radius:50%;font-size:23px;color:var(--navy);cursor:pointer}
+.icon-btn[aria-expanded=true]{background:#fff1df;color:var(--orange)}
+.menu-panel{display:none;position:absolute;right:0;top:48px;z-index:25;min-width:190px;padding:8px;background:#fff;border:1px solid #e5eaf2;border-radius:16px;box-shadow:0 14px 32px #102b4326}
+.menu-panel.open{display:grid;gap:2px}
+.menu-panel a{padding:11px 13px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:750;font-size:14px}
+.menu-panel a:hover{background:#fff1df;color:#e96500}
+.hero-photo-wrap{position:relative;background:#eef1f5}
+.hero-photo{width:100%;aspect-ratio:4/3;max-height:310px;object-fit:cover;display:block}
+.heart{position:absolute;right:14px;bottom:14px;border:0;background:#fffffff0;border-radius:50%;width:42px;height:42px;font-size:21px;cursor:pointer;color:#34445c;display:grid;place-items:center;box-shadow:0 4px 12px #00000024}
+.content{padding:16px 16px 24px;flex:1}
+.badge{display:inline-block;background:#fff1df;color:#d95a00;font-weight:800;font-size:11.5px;padding:5px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+h1{margin:10px 0 6px;font-size:24px;line-height:1.18;color:var(--navy)}
+.demo-tag{margin:0 0 14px;font-size:12px;color:var(--muted)}
+.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.hi-card{background:#f8f9fc;border:1px solid #edf0f6;border-radius:14px;padding:10px 12px}
+.hi-label{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.hi-val{font-size:13.5px;font-weight:800;color:var(--navy)}
+.section-title{margin:16px 0 8px;font-size:15px;font-weight:800;color:var(--navy)}
+.desc{margin:0;font-size:14px;line-height:1.6;color:#3c4b62}
+.bullets{margin:8px 0 0;padding-left:18px;color:#3c4b62;font-size:13.5px;line-height:1.65}
+.inq-box{margin-top:18px;padding:14px;background:#fff8f1;border:1px solid #ffe0c2;border-radius:18px}
+.inq-box h2{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.inq-field{display:grid;gap:5px;margin-bottom:10px}
+.inq-field label{font-size:12px;font-weight:750;color:#4a586d}
+.inq-field input,.inq-field textarea{width:100%;border:1px solid #dce3ef;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);background:#fff}
+.inq-field textarea{min-height:72px;resize:vertical}
+.inq-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.inq-wa,.inq-call{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;font-weight:800;font-size:14px;text-decoration:none;text-align:center}
+.inq-wa{background:#25d366;color:#fff}
+.inq-call{background:var(--navy);color:#fff}
+footer{padding:12px 16px max(12px,env(safe-area-inset-bottom));text-align:center;color:#8a94a6;font-size:12px;border-top:1px solid #f0f2f7}
+@media(max-width:520px){.shell{margin:0;border:0;border-radius:0;min-height:100dvh;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="back-btn" href="dogs.html" id="backLink">← Back</a>
+    <a class="brand-home" href="index.html">Balaji Pet Shop · <span>Lucknow</span></a>
+    <div class="head-actions">
+      <button aria-expanded="false" aria-label="Open navigation menu" class="icon-btn" id="menuToggle" type="button">☰</button>
+      <nav aria-label="Website pages" class="menu-panel" id="menuPanel">
+        <a href="index.html">Home</a>
+        <a href="dogs.html">Dogs</a>
+        <a href="cats.html">Cats</a>
+        <a href="food.html">Food</a>
+        <a href="accessories.html">Accessories</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-photo-wrap">
+    <img alt="Pet item" class="hero-photo" decoding="async" id="itemImg" src=""/>
+    <button aria-label="Add to favourites" aria-pressed="false" class="heart" id="favBtn" type="button">♡</button>
+  </div>
+
+  <main class="content">
+    <span class="badge" id="itemBadge">Category</span>
+    <h1 id="itemTitle">Item Name</h1>
+    <p class="demo-tag">Demo Profile · Balaji Pet Shop &amp; Dog Kennel, Lucknow</p>
+
+    <div class="highlights" id="itemHighlights"></div>
+
+    <h2 class="section-title">About</h2>
+    <p class="desc" id="itemDesc"></p>
+
+    <h2 class="section-title">Key Highlights</h2>
+    <ul class="bullets" id="itemBullets"></ul>
+
+    <section class="inq-box" aria-label="Product Inquiry">
+      <h2>Quick Inquiry</h2>
+      <div class="inq-field">
+        <label for="inqName">Your Name (Optional)</label>
+        <input id="inqName" placeholder="Enter your name" type="text"/>
+      </div>
+      <div class="inq-field">
+        <label for="inqMsg">Message</label>
+        <textarea id="inqMsg"></textarea>
+      </div>
+      <div class="inq-actions">
+        <a class="inq-wa" href="https://wa.me/917755840778" id="inqWa" rel="noopener" target="_blank">💬 WhatsApp</a>
+        <a class="inq-call" href="tel:+917755840778">📞 Call Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Balaji Pet Shop &amp; Dog Kennel · Lucknow</footer>
+</div>
+
+<script>
+(function(){
+  const WA_NUMBER = '917755840778';
+  const ITEMS = {"golden-retriever-puppy": {"id": "golden-retriever-puppy", "name": "Golden Retriever Puppy", "img": "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85", "back": "dogs.html", "category": "Dogs", "highlights": [["Breed", "Golden Retriever"], ["Age (Demo)", "8–10 Weeks"], ["Vaccination", "First Shot Done"], ["Availability", "In Kennel (Lucknow)"]], "desc": "Friendly, playful Golden Retriever puppy raised in a clean, family-friendly kennel environment. Great with kids and easy to train. (Demo details — you can update age, lineage, and kennel notes later.)", "bullets": ["Vet-checked & dewormed (demo)", "Active, social & playful temperament", "Diet & starter care guidance included"]}, "labrador-puppy": {"id": "labrador-puppy", "name": "Labrador Puppy", "img": "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=700&q=85", "back": "dogs.html", "category": "Dogs", "highlights": [["Breed", "Labrador Retriever"], ["Age (Demo)", "8 Weeks"], ["Vaccination", "First Shot Done"], ["Availability", "In Kennel (Lucknow)"]], "desc": "Energetic and affectionate Labrador puppy ideal for families and first-time pet parents. Raised with proper nutrition and daily socialization. (Demo details — editable anytime.)", "bullets": ["Healthy coat & strong build (demo)", "Dewormed & vet-checked", "Complete feeding schedule provided"]}, "beagle-puppy": {"id": "beagle-puppy", "name": "Beagle Puppy", "img": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=85", "back": "dogs.html", "category": "Dogs", "highlights": [["Breed", "Beagle"], ["Age (Demo)", "9 Weeks"], ["Vaccination", "First Shot Done"], ["Availability", "In Kennel (Lucknow)"]], "desc": "Compact, cheerful Beagle puppy with a curious nature and gentle temperament, well-suited for apartment or home living. (Demo details — editable anytime.)", "bullets": ["Compact size for home living (demo)", "Dewormed & health-checked", "Friendly with family and children"]}, "german-shepherd": {"id": "german-shepherd", "name": "German Shepherd", "img": "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=700&q=85", "back": "dogs.html", "category": "Dogs", "highlights": [["Breed", "German Shepherd"], ["Age (Demo)", "10–12 Weeks"], ["Vaccination", "Up to Date"], ["Availability", "In Kennel (Lucknow)"]], "desc": "Alert, loyal, and intelligent German Shepherd puppy from healthy working/companion lines. Ideal for families seeking a protective and trainable companion. (Demo details — editable anytime.)", "bullets": ["Strong bone structure & alert nature (demo)", "Vet-checked & dewormed", "Basic training & diet tips included"]}, "persian-cat": {"id": "persian-cat", "name": "Persian Cat", "img": "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=85", "back": "cats.html", "category": "Cats", "highlights": [["Breed", "Persian"], ["Age (Demo)", "4–5 Months"], ["Coat", "Long & Silky"], ["Availability", "Available (Lucknow)"]], "desc": "Calm, affectionate Persian cat with a soft, fluffy coat and gentle indoor temperament. Litter-trained and accustomed to home environments. (Demo details — editable anytime.)", "bullets": ["Litter-trained & indoor-friendly (demo)", "Dewormed & vet-checked", "Grooming & brushing tips included"]}, "maine-coon-kitten": {"id": "maine-coon-kitten", "name": "Maine Coon Kitten", "img": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=85", "back": "cats.html", "category": "Cats", "highlights": [["Breed", "Maine Coon"], ["Age (Demo)", "3 Months"], ["Coat", "Medium-Long"], ["Availability", "Available (Lucknow)"]], "desc": "Playful Maine Coon kitten known for its gentle giant personality, tufted ears, and friendly social behavior. (Demo details — editable anytime.)", "bullets": ["Social & affectionate temperament (demo)", "Vet-checked & dewormed", "Starter nutrition guidance provided"]}, "cute-kitten": {"id": "cute-kitten", "name": "Cute Kitten", "img": "https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=700&q=85", "back": "cats.html", "category": "Cats", "highlights": [["Breed", "Domestic Short Hair"], ["Age (Demo)", "8–10 Weeks"], ["Temperament", "Playful & Active"], ["Availability", "Available (Lucknow)"]], "desc": "Adorable, active kitten ready for a loving home. Raised with care, litter-trained, and comfortable around people. (Demo details — editable anytime.)", "bullets": ["Litter-trained & playful (demo)", "Dewormed & health-checked", "Easy-care coat & feeding guide"]}, "siamese-cat": {"id": "siamese-cat", "name": "Siamese Cat", "img": "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=85", "back": "cats.html", "category": "Cats", "highlights": [["Breed", "Siamese"], ["Age (Demo)", "4 Months"], ["Coat", "Short & Sleek"], ["Availability", "Available (Lucknow)"]], "desc": "Intelligent and vocal Siamese cat with striking blue eyes and an affectionate bond with its owners. (Demo details — editable anytime.)", "bullets": ["Smart, social & interactive (demo)", "Vet-checked & dewormed", "Low-shedding sleek coat"]}, "pedigree-dog-food": {"id": "pedigree-dog-food", "name": "Pedigree Dog Food", "img": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=700&q=85", "back": "food.html", "category": "Pet Food", "highlights": [["Brand", "Pedigree"], ["Type", "Dry Dog Food"], ["Pack Size (Demo)", "3 kg / 10 kg"], ["Availability", "In Stock (Lucknow)"]], "desc": "Complete and balanced daily nutrition for dogs, formulated with protein, vitamins, and minerals to support healthy skin, coat, and energy. (Demo details — editable anytime.)", "bullets": ["Supports immunity & digestion (demo)", "Available in multiple pack sizes", "Suitable for daily feeding"]}, "whiskas-cat-food": {"id": "whiskas-cat-food", "name": "Whiskas Cat Food", "img": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=700&q=85", "back": "food.html", "category": "Pet Food", "highlights": [["Brand", "Whiskas"], ["Type", "Dry Cat Food"], ["Pack Size (Demo)", "1.2 kg / 3 kg"], ["Availability", "In Stock (Lucknow)"]], "desc": "Nutritious crunchy kibbles with tasty pockets crafted for adult cats to support coat health, vision, and vitality. (Demo details — editable anytime.)", "bullets": ["Balanced protein & omega fatty acids (demo)", "Supports urinary & coat health", "Multiple pack options available"]}, "healthy-pet-treats": {"id": "healthy-pet-treats", "name": "Healthy Pet Treats", "img": "https://images.unsplash.com/photo-1582798358481-d199fb7347bb?auto=format&fit=crop&w=700&q=85", "back": "food.html", "category": "Pet Food", "highlights": [["Category", "Training Treats"], ["Type", "Soft & Crunchy"], ["Pack Size (Demo)", "150g / 300g"], ["Availability", "In Stock (Lucknow)"]], "desc": "Wholesome, tasty reward treats ideal for daily training sessions and positive reinforcement for dogs and puppies. (Demo details — editable anytime.)", "bullets": ["Easy-to-digest training rewards (demo)", "No harsh artificial fillers", "Great for obedience training"]}, "premium-dry-food": {"id": "premium-dry-food", "name": "Premium Dry Food", "img": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=700&q=85", "back": "food.html", "category": "Pet Food", "highlights": [["Category", "Special Diet"], ["Type", "High-Protein Formula"], ["Pack Size (Demo)", "2 kg / 5 kg"], ["Availability", "In Stock (Lucknow)"]], "desc": "High-protein, nutrient-rich formula designed for active pets and sensitive stomachs, supporting lean muscle and shiny coats. (Demo details — editable anytime.)", "bullets": ["Rich in natural protein & fiber (demo)", "Gentle on digestion", "Suitable for active breeds"]}, "dog-toy-ball": {"id": "dog-toy-ball", "name": "Dog Toy Ball", "img": "https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=700&q=85", "back": "accessories.html", "category": "Accessories", "highlights": [["Type", "Interactive Chew Toy"], ["Material (Demo)", "Non-Toxic Rubber"], ["Size", "Medium / Large"], ["Availability", "In Stock (Lucknow)"]], "desc": "Durable, pet-safe rubber toy ball built for fetch, chewing, and keeping your dog active and entertained indoors or outdoors. (Demo details — editable anytime.)", "bullets": ["Bite-resistant non-toxic rubber (demo)", "Easy to clean & wash", "Helps reduce boredom"]}, "pet-bed": {"id": "pet-bed", "name": "Pet Bed", "img": "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=700&q=85", "back": "accessories.html", "category": "Accessories", "highlights": [["Type", "Cushioned Lounger"], ["Material (Demo)", "Soft Plush & Cotton"], ["Size", "Small / Medium / Large"], ["Availability", "In Stock (Lucknow)"]], "desc": "Cozy, padded pet bed with raised sides for neck support, giving dogs and cats a warm, comfortable place to rest. (Demo details — editable anytime.)", "bullets": ["Soft, breathable cushioning (demo)", "Washable outer cover", "Non-slip bottom base"]}, "red-pet-collar": {"id": "red-pet-collar", "name": "Red Pet Collar", "img": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=700&q=85", "back": "accessories.html", "category": "Accessories", "highlights": [["Type", "Adjustable Collar"], ["Material (Demo)", "Heavy-Duty Nylon"], ["Fit", "S / M / L Adjustable"], ["Availability", "In Stock (Lucknow)"]], "desc": "Strong, comfortable nylon collar with quick-release buckle and sturdy D-ring for leash attachment and ID tags. (Demo details — editable anytime.)", "bullets": ["Soft edges to prevent chafing (demo)", "Rust-resistant metal D-ring", "Easy length adjustment"]}, "pet-leash": {"id": "pet-leash", "name": "Pet Leash", "img": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=700&q=85", "back": "accessories.html", "category": "Accessories", "highlights": [["Type", "Walking Leash"], ["Material (Demo)", "Braided Nylon"], ["Length (Demo)", "1.5 Meters"], ["Availability", "In Stock (Lucknow)"]], "desc": "Reliable everyday walking leash with a padded grip handle and 360-degree swivel clasp for tangle-free walks. (Demo details — editable anytime.)", "bullets": ["Comfortable padded handle (demo)", "Strong swivel hook clasp", "Ideal for daily walks & training"]}};
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id') || 'golden-retriever-puppy';
+  const from = params.get('from');
+  const item = ITEMS[id] || Object.values(ITEMS)[0];
+
+  document.title = item.name + ' | Balaji Pet Shop & Dog Kennel - Lucknow';
+  document.getElementById('backLink').href = from || item.back || 'index.html';
+  const imgEl = document.getElementById('itemImg');
+  imgEl.src = item.img;
+  imgEl.alt = item.name;
+  document.getElementById('itemBadge').textContent = item.category;
+  document.getElementById('itemTitle').textContent = item.name;
+  document.getElementById('itemDesc').textContent = item.desc;
+
+  const hiWrap = document.getElementById('itemHighlights');
+  hiWrap.innerHTML = '';
+  (item.highlights || []).forEach(([k, v]) => {
+    const card = document.createElement('div');
+    card.className = 'hi-card';
+    const lbl = document.createElement('div');
+    lbl.className = 'hi-label';
+    lbl.textContent = k;
+    const val = document.createElement('div');
+    val.className = 'hi-val';
+    val.textContent = v;
+    card.append(lbl, val);
+    hiWrap.appendChild(card);
+  });
+
+  const ul = document.getElementById('itemBullets');
+  ul.innerHTML = '';
+  (item.bullets || []).forEach(b => {
+    const li = document.createElement('li');
+    li.textContent = b;
+    ul.appendChild(li);
+  });
+
+  const inqName = document.getElementById('inqName');
+  const inqMsg = document.getElementById('inqMsg');
+  const inqWa = document.getElementById('inqWa');
+  inqMsg.value = 'Hi Balaji Pet Shop & Dog Kennel, I would like to inquire about ' + item.name + '. Please share details and availability.';
+
+  function updateWa(){
+    const customer = (inqName.value || '').trim();
+    const msg = (inqMsg.value || '').trim();
+    const text = (customer ? 'Name: ' + customer + '\n' : '') + msg;
+    inqWa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+  }
+  updateWa();
+  inqName.addEventListener('input', updateWa);
+  inqMsg.addEventListener('input', updateWa);
+
+  const favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', () => {
+    const liked = favBtn.getAttribute('aria-pressed') !== 'true';
+    favBtn.setAttribute('aria-pressed', String(liked));
+    favBtn.textContent = liked ? '♥' : '♡';
+    favBtn.style.color = liked ? '#e43d55' : '#34445c';
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const menuPanel = document.getElementById('menuPanel');
+  if(menuToggle && menuPanel){
+    menuToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = menuPanel.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if(!menuPanel.contains(e.target) && !menuToggle.contains(e.target)){
+        menuPanel.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
